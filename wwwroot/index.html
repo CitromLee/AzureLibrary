@@ -1,0 +1,476 @@
+﻿
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AzureLibrary - Könyvtárkezelő</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Oldalsáv -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>AzureLibrary</h2>
+                <span>Library Management</span>
+            </div>
+
+            <nav>
+                <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+                <a href="#" class="nav-link" data-page="books">Könyvek</a>
+                <a href="#" class="nav-link" data-page="users">Olvasók</a>
+                <a href="#" class="nav-link" data-page="loans">Kölcsönzések</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>AzureLibrary v1.0</span>
+            </div>
+        </aside>
+
+        <!-- Fő tartalom -->
+        <main class="main-content">
+            <section id="dashboardPage" class="page-section">
+
+                <header class="topbar">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>Üdvözlünk az AzureLibrary rendszerében!</p>
+                    </div>
+
+                    <div class="topbar-info">
+                        <span>Adminisztráció</span>
+                    </div>
+                </header>
+
+                <!-- Statisztikák -->
+                <section class="stats-grid">
+
+                    <div class="stat-card">
+                        <span>Összes könyv</span>
+                        <h2 id="totalBooks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Elérhető könyvek</span>
+                        <h2 id="availableBooks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Aktív kölcsönzések</span>
+                        <h2 id="activeLoans">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Regisztrált olvasók</span>
+                        <h2 id="totalUsers">0</h2>
+                    </div>
+
+                </section>
+
+                <!-- Legutóbbi kölcsönzések -->
+                <section class="content-card">
+                    <div class="section-header">
+                        <div>
+                            <h2>Legutóbbi kölcsönzések</h2>
+                            <p>A rendszer legfrissebb kölcsönzései</p>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Könyv</th>
+                                    <th>Olvasó</th>
+                                    <th>Kölcsönzés dátuma</th>
+                                    <th>Állapot</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentLoans">
+                                <tr>
+                                    <td colspan="4">Adatok betöltése...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Könyvek oldal -->
+            <section id="booksPage" class="page-section" style="display: none;">
+
+                <header class="topbar">
+                    <div>
+                        <h1>Könyvek</h1>
+                        <p>A könyvtár könyveinek kezelése</p>
+                    </div>
+                </header>
+
+                <!-- Könyvstatisztikák -->
+                <section class="stats-grid">
+
+                    <div class="stat-card">
+                        <span>Összes könyv</span>
+                        <h2 id="booksTotal">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Elérhető könyvek</span>
+                        <h2 id="booksAvailable">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Kölcsönözve</span>
+                        <h2 id="booksBorrowed">0</h2>
+                    </div>
+
+                </section>
+
+                <!-- Könyvlista -->
+                <section class="content-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Könyvlista</h2>
+                            <p>Nyilvántartott könyvek kezelése</p>
+                        </div>
+
+                        <button id="addBookBtn" class="primary-btn">
+                            + Új könyv
+                        </button>
+                    </div>
+
+                    <!-- Keresés és szűrés -->
+                    <div class="book-filters">
+
+                        <input type="text"
+                               id="bookSearch"
+                               placeholder="Keresés cím vagy szerző alapján...">
+
+                        <input type="number"
+                               id="bookYearFilter"
+                               placeholder="Megjelenési év">
+
+                        <select id="bookAvailabilityFilter">
+                            <option value="">Minden állapot</option>
+                            <option value="true">Elérhető</option>
+                            <option value="false">Kölcsönözve</option>
+                        </select>
+
+                    </div>
+
+                    <!-- Könyv Táblázat -->
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Azonosító</th>
+                                    <th>Könyv címe</th>
+                                    <th>Szerző</th>
+                                    <th>Megjelenés</th>
+                                    <th>Állapot</th>
+                                    <th>Műveletek</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="booksTableBody">
+                                <tr>
+                                    <td colspan="6">Könyvek betöltése...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <!-- Új könyv modal -->
+                <div id="bookModal" class="modal">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <div>
+                                <h2 id="bookModalTitle">Új könyv felvétele</h2>
+                                <p>Adatok megadása a könyvtár számára</p>
+                            </div>
+
+                            <button id="closeBookModal" class="modal-close">
+                                &times;
+                            </button>
+                        </div>
+
+                        <form id="bookForm">
+
+                            <div class="form-group">
+                                <label for="bookTitle">Könyv címe</label>
+                                <input type="text"
+                                       id="bookTitle"
+                                       maxlength="100"
+                                       placeholder="Pl. A Gyűrűk Ura"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bookAuthor">Szerző</label>
+                                <input type="text"
+                                       id="bookAuthor"
+                                       maxlength="80"
+                                       placeholder="Pl. J. R. R. Tolkien"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bookPublishedYear">Megjelenési év</label>
+                                <input type="number"
+                                       id="bookPublishedYear"
+                                       min="1000"
+                                       max="2100"
+                                       placeholder="Pl. 1954"
+                                       required>
+                            </div>
+
+                            <div class="modal-actions">
+                                <button type="button" id="cancelBookModal" class="secondary-btn">
+                                    Mégse
+                                </button>
+
+                                <button type="submit" class="primary-btn">
+                                    Könyv mentése
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section id="usersPage" class="page-section" style="display: none;">
+
+                <div class="page-header">
+                    <div>
+                        <h1>Olvasók</h1>
+                        <p>A könyvtár regisztrált olvasóinak kezelése</p>
+                    </div>
+
+                    <button id="addUserBtn" class="primary-btn">
+                        + Új olvasó
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Összes olvasó</h3>
+                        <p id="usersTotal">0</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+
+                    <div class="book-filters">
+                        <input type="text"
+                               id="userSearch"
+                               placeholder="Keresés név vagy e-mail alapján...">
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Azonosító</th>
+                                <th>Név</th>
+                                <th>E-mail cím</th>
+                                <th>Regisztráció</th>
+                                <th>Műveletek</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div id="userModal" class="modal">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <div>
+                                <h2 id="userModalTitle">Új olvasó felvétele</h2>
+                                <p>Olvasói adatok megadása</p>
+                            </div>
+
+                            <button id="closeUserModal" class="modal-close">&times;</button>
+                        </div>
+
+                        <form id="userForm">
+
+                            <div class="form-group">
+                                <label for="userName">Teljes név</label>
+                                <input type="text" id="userName"
+                                       maxlength="80" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="userEmail">E-mail cím</label>
+                                <input type="email" id="userEmail"
+                                       maxlength="150" required>
+                            </div>
+
+                            <div class="modal-actions">
+                                <button type="button" id="cancelUserModal"
+                                        class="secondary-btn">
+                                    Mégse
+                                </button>
+
+                                <button type="submit" class="primary-btn">
+                                    Olvasó mentése
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section id="loansPage" class="page-section" style="display: none;">
+
+                <div class="page-header">
+                    <div>
+                        <h1>Kölcsönzések</h1>
+                        <p>A könyvtári kölcsönzések kezelése</p>
+                    </div>
+
+                    <button id="addLoanBtn" class="primary-btn">
+                        + Új kölcsönzés
+                    </button>
+                </div>
+
+                <!-- Statisztikák -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <h3>Összes kölcsönzés</h3>
+                        <p id="loansTotal">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Aktív kölcsönzések</h3>
+                        <p id="loansActive">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Lezárt kölcsönzések</h3>
+                        <p id="loansReturned">0</p>
+                    </div>
+
+                </div>
+
+                <!-- Aktív kölcsönzések -->
+                <div class="content-card">
+                    <h2>Aktív kölcsönzések</h2>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Azonosító</th>
+                                <th>Könyv</th>
+                                <th>Szerző</th>
+                                <th>Olvasó</th>
+                                <th>Kölcsönzés dátuma</th>
+                                <th>Műveletek</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="activeLoansTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Lezárt kölcsönzések -->
+                <div class="content-card">
+                    <h2>Korábbi kölcsönzések</h2>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Azonosító</th>
+                                <th>Könyv</th>
+                                <th>Szerző</th>
+                                <th>Olvasó</th>
+                                <th>Kölcsönzés dátuma</th>
+                                <th>Visszavétel dátuma</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="returnedLoansTableBody"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- Új kölcsönzés modal -->
+            <div id="loanModal" class="modal">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <div>
+                            <h2>Új kölcsönzés</h2>
+                            <p>Könyv és olvasó kiválasztása</p>
+                        </div>
+
+                        <button id="closeLoanModal" class="modal-close">
+                            &times;
+                        </button>
+                    </div>
+
+                    <form id="loanForm">
+
+                        <div class="form-group">
+                            <label for="loanBook">Könyv kiválasztása</label>
+                            <select id="loanBook" required>
+                                <option value="">Válassz könyvet...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loanUser">Olvasó kiválasztása</label>
+                            <select id="loanUser" required>
+                                <option value="">Válassz olvasót...</option>
+                            </select>
+                        </div>
+
+                        <div class="modal-actions">
+
+                            <button type="button" id="cancelLoanModal"
+                                    class="secondary-btn">
+                                Mégse
+                            </button>
+
+                            <button type="submit" class="primary-btn">
+                                Kölcsönzés indítása
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/books.js"></script>
+    <script src="js/users.js"></script>
+    <script src="js/loans.js"></script>
+</body>
+</html>

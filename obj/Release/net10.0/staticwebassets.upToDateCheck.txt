@@ -1,0 +1,12 @@
+wwwroot\js\users.js
+wwwroot\js\books.js
+wwwroot\js\app.js
+wwwroot\index.html
+wwwroot\js\loans.js
+wwwroot\css\style.css
+C:\Users\Windows11\Desktop\OldPCstuff\AzureLibrary\wwwroot\js\app.js
+C:\Users\Windows11\Desktop\OldPCstuff\AzureLibrary\wwwroot\js\loans.js
+C:\Users\Windows11\Desktop\OldPCstuff\AzureLibrary\wwwroot\js\users.js
+C:\Users\Windows11\Desktop\OldPCstuff\AzureLibrary\wwwroot\js\books.js
+C:\Users\Windows11\Desktop\OldPCstuff\AzureLibrary\wwwroot\index.html
+C:\Users\Windows11\Desktop\OldPCstuff\AzureLibrary\wwwroot\css\style.css

@@ -1,0 +1,6 @@
+@AzureLibrary_HostAddress = http://localhost:5090
+
+GET {{AzureLibrary_HostAddress}}/azureLibrary/
+Accept: application/json
+
+###
