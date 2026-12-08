@@ -6,8 +6,10 @@ const cancelButton = document.getElementById("cancelBookModal");
 const tableBody = document.getElementById("booksTableBody");
 
 const totalB = document.getElementById("booksTotal")
-const available = document.getElementById("booksAvailable")
-const borrowed = document.getElementById("booksBorrowed")
+const availableB = document.getElementById("booksAvailable")
+const borrowedB = document.getElementById("booksBorrowed")
+
+const bookSearch = document.getElementById("bookSearch")
 
 const BOOKS_API = "/api/Book";
 
@@ -122,14 +124,13 @@ function updateBookStatistics(books) {
         !book.isAvailable
     ).length;
 
-    document.getElementById("booksTotal").textContent = total;
-    document.getElementById("booksAvailable").textContent = available;
-    document.getElementById("booksBorrowed").textContent = borrowed;
+    totalB.textContent = total;
+    availableB.textContent = available;
+    borrowedB.textContent = borrowed;
 }
 
 function filterBooks() {
-    console.log("filterBooks lefut");
-    const searchText = document.getElementById("bookSearch")
+    const searchText = bookSearch
         .value
         .toLowerCase()
         .trim();
@@ -157,25 +158,19 @@ function filterBooks() {
     displayBooks(filteredBooks);
 }
 
-
-// Könyv szerkesztésének előkészítése
 function editBook(book) {
 
-    // Eltároljuk a könyv azonosítóját
     editingBookId = book.id;
     editingBookIsAvailable = book.isAvailable;
 
-    // Modal címének módosítása
     document.getElementById("bookModalTitle").textContent =
         "Könyv szerkesztése";
 
-    // Meglévő adatok betöltése az űrlapba
     document.getElementById("bookTitle").value = book.title;
     document.getElementById("bookAuthor").value = book.author;
     document.getElementById("bookPublishedYear").value = book.publishedYear;
 
-    // Modal megnyitása
-    document.getElementById("bookModal").style.display = "flex";
+    modal.style.display = "flex";
 }
 
 async function deleteBook(id) {
@@ -204,7 +199,6 @@ async function deleteBook(id) {
     }
 }
 
-// Új könyv mentése vagy meglévő könyv módosítása
 document.getElementById("bookForm").addEventListener("submit", async event => {
 
     event.preventDefault();
@@ -243,19 +237,15 @@ document.getElementById("bookForm").addEventListener("submit", async event => {
             : "A könyv sikeresen felkerült a könyvtárba!"
         );
 
-        // Modal bezárása
         document.getElementById("bookModal").style.display = "none";
 
-        // Űrlap alaphelyzetbe állítása
         document.getElementById("bookForm").reset();
 
-        // Szerkesztési állapot törlése
         editingBookId = null;
 
         document.getElementById("bookModalTitle").textContent =
             "Új könyv felvétele";
 
-        // Lista és statisztikák frissítése
         await loadBooks();
 
     } catch (error) {
@@ -276,7 +266,6 @@ addButton.addEventListener("click", () => {
     modal.style.display = "flex";
 });
 
-// Könyvek betöltése az oldal indulásakor
 document.addEventListener("DOMContentLoaded", () => {
     loadBooks();
 

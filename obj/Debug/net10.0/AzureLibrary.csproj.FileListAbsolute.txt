@@ -486,12 +486,6 @@ C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\scopedcss\scoped
 C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\scopedcss\bundle\AzureLibrary.styles.css
 C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\dzgwrajpf7-{0}-tchfgznwy8-tchfgznwy8.gz
 C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\i5grii16z4-{0}-kzucderzuo-kzucderzuo.gz
-C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\3fg18n3pby-{0}-6cfa7qd6rn-6cfa7qd6rn.gz
-C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\1gsnv80pqv-{0}-97axqqapxr-97axqqapxr.gz
-C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\lk5wpfl0bf-{0}-uyc3d7myie-uyc3d7myie.gz
-C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\xbytn9x1cl-{0}-qi16v1nf7k-qi16v1nf7k.gz
-C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\nvbfbhw5qo-{0}-kvpbga8qzi-kvpbga8qzi.gz
-C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\3syuz3tp4w-{0}-wfhx916t8i-wfhx916t8i.gz
 C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\x75tqozvg0-{0}-v1vy2to33n-v1vy2to33n.gz
 C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\ffls247mdd-{0}-ysew0n4kjn-ysew0n4kjn.gz
 C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\staticwebassets.build.json
@@ -506,3 +500,9 @@ C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\refint\AzureLibr
 C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\AzureLibrary.pdb
 C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\AzureLibrary.genruntimeconfig.cache
 C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\ref\AzureLibrary.dll
+C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\3fg18n3pby-{0}-h2swwubol7-h2swwubol7.gz
+C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\1gsnv80pqv-{0}-p55rx9ja66-p55rx9ja66.gz
+C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\lk5wpfl0bf-{0}-l7p6i1nngy-l7p6i1nngy.gz
+C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\3syuz3tp4w-{0}-4zvj8eyy4f-4zvj8eyy4f.gz
+C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\nvbfbhw5qo-{0}-xcdyf6ma6w-xcdyf6ma6w.gz
+C:\Users\Windows11\Desktop\Stuff\AzureLibrary\obj\Debug\net10.0\compressed\xbytn9x1cl-{0}-sptffpz2c0-sptffpz2c0.gz

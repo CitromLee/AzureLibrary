@@ -119,9 +119,7 @@ function displayReturnedLoans(loans) {
             loan.author,
             loan.userName,
             new Date(loan.loanDate).toLocaleDateString("hu-HU"),
-            loan.returnDate
-                ? new Date(loan.returnDate).toLocaleDateString("hu-HU")
-                : "-"
+            new Date(loan.returnDate).toLocaleDateString("hu-HU")
         ];
 
         values.forEach(value => {

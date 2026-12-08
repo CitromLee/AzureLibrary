@@ -121,7 +121,8 @@ namespace AzureLibrary.Services
                             Author = book.Author,
                             UserName = user.Name,
                             UserEmail = user.Email,
-                            LoanDate = loan.LoanDate
+                            LoanDate = loan.LoanDate,
+                            ReturnDate = loan.ReturnDate
                         };
             return loans.ToList();
         }
